@@ -1,10 +1,11 @@
 const CACHE_NAME = 'farrel-portfolio-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/manifest.json',
-  '/image/Adobe Express - file.png'
+  './',
+  './index.html',
+  './style.css',
+  './manifest.json',
+  './image/Adobe Express - file.png',
+  './image/manifest-pict.png'
 ];
 
 self.addEventListener('install', (event) => {
