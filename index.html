@@ -150,8 +150,73 @@
                         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 21.13V25"></path>
                     </svg>
                 </div>
-            </a></svg>
+            </a>
         </div>
     </div>
+
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const navbar = document.querySelector('.navbar');
+            const navbarHeight = navbar.offsetHeight;
+            const offset = 20;
+            
+            if (section) {
+                const targetPosition = section.getBoundingClientRect().top + window.pageYOffset - navbarHeight - offset;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+
+                const buttons = document.querySelectorAll('.navbar-button');
+                buttons.forEach(button => {
+                    button.classList.remove('active');
+                    if (button.textContent.toLowerCase().includes(sectionId.toLowerCase())) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('scroll', function() {
+            const sections = ['about', 'education', 'experiences', 'projects', 'contact'];
+            const navbar = document.querySelector('.navbar');
+            const navbarHeight = navbar.offsetHeight;
+            
+            let currentSection = '';
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    if (sectionTop <= navbarHeight + 100) {
+                        currentSection = sectionId;
+                    }
+                }
+            });
+            
+            const buttons = document.querySelectorAll('.navbar-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+                if (button.textContent.toLowerCase().includes(currentSection.toLowerCase())) {
+                    button.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
